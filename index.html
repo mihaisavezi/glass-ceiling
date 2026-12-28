@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Glass Ceiling</title>
+<meta name="description" content="Co-op heists in Parity Beach. Steal back the pay gap with your friends and your girlfriend. Free in your browser.">
+<meta property="og:title" content="Glass Ceiling"><meta property="og:description" content="Co-op heists in Parity Beach. Somebody had to break it."><meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Monoton&family=Pacifico&family=Figtree:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body class="load">
+<canvas id="c" aria-label="Glass Ceiling game"></canvas>
+<div id="loading">Building the city</div>
+<main id="menu">
+  <header><span id="net">Playing alone, plus one</span><button type="button" id="invite" title="Friends with your link connect directly to you, so your browsers can see each other's IP address.">Invite a friend</button></header>
+  <div class="logo"><h1><span>Glass</span> Ceiling</h1><p>Co-op heists in Parity Beach. Somebody had to break it.</p></div>
+  <form id="form">
+    <div class="fields"><label>Name<input id="name" maxlength="14" autocomplete="off" placeholder="You"></label><button type="button" id="look">Change your look</button></div>
+    <div><span class="lb" id="pl">Your girlfriend. She comes on every job.</span><div id="partners" role="radiogroup" aria-labelledby="pl"></div></div>
+    <div><span class="lb" id="ll">How hard the PR team hits back</span><div id="levels" role="radiogroup" aria-labelledby="ll"></div></div>
+    <div class="acts"><button id="go" type="submit">Hit the streets</button><p id="who" aria-live="polite"></p></div>
+    <dl id="keys"><div><dt>WASD</dt><dd>walk, drive</dd></div><div><dt>Mouse</dt><dd>look, shoot, right button aims</dd></div><div><dt>F</dt><dd>car in and out</dd></div><div><dt>E</dt><dd>bags, jobs, help up</dd></div><div><dt>Shift</dt><dd>run</dd></div><div><dt>Space</dt><dd>jump, handbrake</dd></div><div><dt>1 2 3</dt><dd>guns</dd></div><div><dt>R</dt><dd>reload</dd></div><div><dt>M</dt><dd>map</dd></div></dl>
+    <p id="phone">This one needs a keyboard and a mouse. Open it on a computer.</p>
+    <small>Up to 4 players. Friends who use your link connect to you directly, so browsers can see each other’s IP address.</small>
+  </form>
+</main>
+<section id="hud" aria-label="Game status">
+  <div id="cross"><i></i></div>
+  <div id="obj" aria-live="polite"></div>
+  <div id="pop" aria-live="polite"></div><div id="hint"></div><div id="sub"></div>
+  <div id="right"><div id="stars" aria-label="Public outrage"></div><div id="money">£0</div><div id="bags"></div></div>
+  <div id="left"><ul id="crew"></ul><canvas id="radar" width="200" height="200" aria-label="Map"></canvas><div id="hp" class="bar"></div></div>
+  <div id="arm"><div id="speed"></div><div id="carhp" class="bar" hidden></div><b id="ammo"></b><span id="gun"></span></div>
+  <div id="use" hidden><kbd id="usek">E</kbd><span id="uset"></span></div>
+  <div id="big" hidden><h2>Parity Beach</h2><canvas id="bigc"></canvas><p><i style="--c:#2dffa8"></i>Hideout<i style="--c:#c79bff"></i>Rebrand garage<i style="--c:#ff2f9d"></i>Job or target<i style="--c:#ff3355"></i>PR team</p></div>
+  <div id="pause" hidden><div><h2>Paused, sort of</h2><p>The city keeps going. Click to take control again.</p><div class="row"><button type="button">Back to the city</button><button type="button" id="gfx">Graphics</button><button type="button" id="mute">Sound on</button><button type="button" id="quit">Leave</button></div></div></div>
+</section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import{EffectComposer}from'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from'three/addons/postprocessing/RenderPass.js';import{ShaderPass}from'three/addons/postprocessing/ShaderPass.js';import{GTAOPass}from'three/addons/postprocessing/GTAOPass.js';import{UnrealBloomPass}from'three/addons/postprocessing/UnrealBloomPass.js';
+window.THREE={...T,EffectComposer,RenderPass,ShaderPass,GTAOPass,UnrealBloomPass};
+for(const f of['content','net','sound','gfx','geo','people','city','cars','fx','game'])await new Promise((ok,no)=>{const s=document.createElement('script');s.src=f+'.js';s.onload=ok;s.onerror=no;document.body.append(s)});
+</script>
+</body></html>
