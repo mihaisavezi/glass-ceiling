@@ -23,6 +23,10 @@ const Snd={on:true,next:0,step:0,station:2,off:false,duck:1,ear:{x:0,z:0,a:0},ta
   const N=(f,e,l,y,q)=>this.note(f,t+e,l,y,q*v,to),H=(e,l,q,hz,y)=>this.hit(t+e,l,q*v,hz,y,to),E=(e,l,q,hz,y)=>this.hit(t+e,l,q*Math.sqrt(v)*.5,hz,y,this.rev),D=(a,b,l,q)=>this.drop(t,a,b,l,q*v,to),r=.94+Math.random()*.12;
   if(k==='pistol'){H(0,.02,1.1,3800*r);H(0,.13,.9,1700*r,'lowpass');D(260*r,60,.14,.75);E(0,.35,.9,1300,'lowpass');H(.05,.03,.1,5000)}
   if(k==='smg'){H(0,.015,.8,4200*r);H(0,.08,.65,2100*r,'lowpass');D(300*r,80,.08,.45);E(0,.2,.5,1700,'lowpass')}
+  if(k==='rocket'){H(0,.5,1.1,900,'lowpass');H(0,.9,.6,2600,'bandpass');D(130,40,.5,.9);E(0,.6,.8,900,'lowpass')}
+  if(k==='stomp'){D(70,18,.9,1.8);H(0,.7,1.2,300,'lowpass')}
+  if(k==='slap'){H(0,.05,1.1,2400);H(.01,.09,.7,900,'lowpass')}
+  if(k==='roll'){H(0,.22,.35,700,'lowpass')}
   if(k==='shotgun'){H(0,.03,1.2,2600);H(0,.34,1.4,1050,'lowpass');D(190,38,.34,1.2);E(0,.7,1.7,900,'lowpass');H(.38,.05,.3,2400,'bandpass');H(.5,.06,.35,1700,'bandpass')}
   if(k==='click')N(1800,0,.03,'square',.05);if(k==='reload'){H(0,.04,.35,2600,'bandpass');H(.3,.05,.4,1700,'bandpass');H(.52,.04,.5,3000,'bandpass');N(240,.52,.05,'square',.08)}if(k==='hitm'){N(1500,0,.05,'triangle',.18);H(0,.05,.25,900,'lowpass')}if(k==='head'){N(1980,0,.09,'triangle',.2);N(2960,.03,.16,'sine',.14)}if(k==='ko'){N(880,0,.08,'triangle',.16);N(587,.07,.14,'triangle',.16)}if(k==='hurt'){H(0,.18,.6,500,'lowpass');D(170,60,.18,.4)}
   if(k==='step'){H(0,.05,.11*r,850*r,'lowpass');H(.012,.03,.035,3600)}if(k==='sand')H(0,.09,.07,2400,'bandpass');if(k==='splash')H(0,.16,.09,3000,'bandpass');if(k==='land'){H(0,.1,.35,420,'lowpass')}

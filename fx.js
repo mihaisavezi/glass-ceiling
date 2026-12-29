@@ -23,6 +23,7 @@ const FX=(()=>{const N=PHONE?300:900,pos=new Float32Array(N*3),col=new Float32Ar
  dust(x,z){add(x,.15,z,{vx:(Math.random()-.5)*1.5,vy:.5,vz:(Math.random()-.5)*1.5,s0:.5,s1:2,l:.8,r:.32,gr:.25,b:.26,a:.3})},
  muzzle(x,y,z,dx,dy,dz,big=1){for(let i=0;i<3;i++)add(x+dx*i*.09,y+dy*i*.09,z+dz*i*.09,{s0:.26*big*(1-i*.22),s1:.05,l:.05,r:9,gr:5,b:2,a:0});add(x,y,z,{vx:dx,vy:.4,vz:dz,s0:.1,s1:.5,l:.4,r:.2,gr:.2,b:.2,a:.2});flash.position.set(x+dx*.5,y+.2,z+dz*.5);fl=Math.max(fl,22*big)},
  spark(x,y,z,k=6){for(let i=0;i<k;i++)add(x,y,z,{vx:(Math.random()-.5)*7,vy:Math.random()*5,vz:(Math.random()-.5)*7,g:12,s0:.07,s1:.02,l:.35,r:8,gr:4.5,b:1.5,a:0});add(x,y,z,{vy:.6,s0:.15,s1:.6,l:.5,r:.35,gr:.3,b:.3,a:.35})},
+ dustAt(x,y,z,nx,nz,c='#b9afa2',s=1){C.set(c);add(x,y,z,{vx:nx*1.2+(Math.random()-.5)*.8,vy:.3+Math.random()*.6,vz:nz*1.2+(Math.random()-.5)*.8,drag:2,g:.6,s0:.12*s,s1:.8*s,l:.9+s*.25,r:C.r*.55,gr:C.g*.55,b:C.b*.55,a:.42})},
  confetti(x,y,z,k=16){for(let i=0;i<k;i++)bit(x,y,z,['#ff3f7f','#ffd400','#ffffff','#12a77b'][i%4],.09,4,.2)},
  glass(x,y,z,k=20,s=.25){for(let i=0;i<k;i++)bit(x+(Math.random()-.5)*3,y,z+(Math.random()-.5)*3,['#bfeeff','#ffffff','#8fd8f0'][i%3],s,2.5,.1)},
  tracer(a,b){const t=T[ti++%40],L=a.distanceTo(b);t.a=a.clone();t.d=b.clone().sub(a).normalize();t.L=L;t.p=0;t.l=1;t.m.visible=true},
